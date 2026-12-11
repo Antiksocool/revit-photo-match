@@ -1,0 +1,11 @@
+CONJOIN CAMERA MATCH v0.2 — experimental MVP for Revit 2025 / pyRevit IronPython
+
+1. Extract ZIP. Copy ConjoinCameraMatch.extension into %APPDATA%\pyRevit\Extensions (or your configured pyRevit extension directory). In pyRevit settings add the parent directory if not already configured. Reload pyRevit.
+2. In PowerShell run: py -3.10 -m venv "$env:USERPROFILE\camera-match-venv"
+3. Run: & "$env:USERPROFILE\camera-match-venv\Scripts\python.exe" -m pip install numpy scipy opencv-python
+4. Open a 3D view in Revit (not a plan). Click Conjoin Camera > Photography > Camera Match.
+5. Select original PNG or JPG photo, not a screenshot. Click a visible unchanged corner on photo, then corresponding point on model geometry. Repeat 8–15 times. Escape during Revit pick retries that pair. Undo removes last complete pair. Select points spread across two buildings, different depths and heights. Revit pick is a surface hit, not guaranteed vertex snap. Zoom in before launching and use visible corners carefully.
+6. Click Solve / finish. First run: select the venv python.exe from step 3. Review RMSE, FOV and individual errors. Accept to create a NEW perspective view. Original model geometry is not edited.
+7. The camera pose is applied but FOV and framing are NOT automatically applied in v0.2. Adjust crop manually. Photo overlay is not automatically created. Session input/result JSON are stored in a temporary folder, path reported in Revit.
+
+Solver assumes centered principal point, square pixels, zero lens distortion, noncoplanar points. Cropped historical images or reconstructed buildings may bias the result. RMSE is fit error, not independent validation. Synthetic test is included; Revit integration is not tested on this Linux environment. No guaranteed pyRevit engine compatibility beyond intended IronPython workflow. If the script fails, send traceback and session JSON after reviewing sensitive data. Do not use for survey-grade measurements without independent validation.

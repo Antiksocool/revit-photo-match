@@ -1,0 +1,2 @@
+noise=0 RMSE=0.0000 px eye error=0.0000 units focal=1800.000 px
+noise=1 RMSE=1.1784 px eye error=0.0499 units focal=1802.533 px
